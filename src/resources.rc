@@ -1,0 +1,20 @@
+#include <windows.h>
+#include "resource.h"
+
+// App Icon (loaded programmatically)
+
+// Main Dialog Layout
+ID_MAIN_DIALOG DIALOGEX 0, 0, 400, 300
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "Heuristic Antivirus Scanner"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    // Scan Button
+    PUSHBUTTON      "&Scan Directory...", IDC_SCAN_BUTTON, 7, 7, 100, 14
+
+    // List view for results
+    CONTROL         "", IDC_RESULT_LIST, "SysListView32", LVS_REPORT | LVS_SINGLESEL | WS_CHILD | WS_VISIBLE | WS_BORDER | WS_TABSTOP, 7, 30, 386, 240
+
+    // Status Label
+    LTEXT           "Ready.", IDC_STATUS_LABEL, 7, 280, 386, 12
+END
